@@ -51,6 +51,23 @@ abstract final class AppTheme {
         seedColor: AppColors.gray900,
         surface: AppColors.gray50,
       ),
+      // M3 tiñe diálogos y hojas de lila a partir del seed; la app es
+      // monocromática, así que se fijan en blanco y con acciones oscuras.
+      dialogTheme: const DialogThemeData(
+        backgroundColor: AppColors.white,
+        surfaceTintColor: Colors.transparent,
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.white,
+        surfaceTintColor: Colors.transparent,
+      ),
+      tabBarTheme: const TabBarThemeData(
+        labelColor: AppColors.gray900,
+        indicatorColor: AppColors.gray900,
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: AppColors.gray900),
+      ),
     );
   }
 }

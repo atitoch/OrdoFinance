@@ -11,6 +11,7 @@ import 'core/router/app_router.dart';
 import 'core/storage/demo_seeder.dart';
 import 'core/storage/hive_seeder.dart';
 import 'core/storage/hive_storage.dart';
+import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'data/models/account.dart';
 
@@ -53,8 +54,20 @@ class OrdoFinanceApp extends StatelessWidget {
       ],
       // Tope a la escala de texto del sistema: más allá de 1.3x las cifras y
       // la barra inferior dejan de caber en pantallas de 360dp.
-      builder: (context, child) =>
-          MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: child!),
+      builder: (context, child) => MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.3,
+        // En tabletas y pantallas anchas el contenido se queda en una columna
+        // legible en lugar de estirarse de borde a borde.
+        child: ColoredBox(
+          color: AppColors.gray50,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: child!,
+            ),
+          ),
+        ),
+      ),
       routerConfig: appRouter,
     );
   }

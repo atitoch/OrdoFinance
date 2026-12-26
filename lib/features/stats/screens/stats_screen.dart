@@ -260,6 +260,9 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
           sideTitles: SideTitles(
             showTitles: true,
             reservedSize: 24,
+            // Sin esto fl_chart pone etiquetas en medias posiciones y el mes
+            // se repite ("jul, jul, ago, ago...").
+            interval: 1,
             getTitlesWidget: (value, meta) {
               final index = value.toInt();
               if (index < 0 || index >= months.length) {

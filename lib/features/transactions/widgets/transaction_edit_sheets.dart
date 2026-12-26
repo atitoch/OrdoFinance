@@ -241,8 +241,8 @@ class _CategoryPickerSheetState extends ConsumerState<CategoryPickerSheet>
 
     return DraggableScrollableSheet(
       expand: false,
-      initialChildSize: 0.6,
-      maxChildSize: 0.9,
+      initialChildSize: 0.75,
+      maxChildSize: 0.95,
       builder: (context, scrollController) {
         return DecoratedBox(
           decoration: const BoxDecoration(
@@ -312,10 +312,11 @@ class _CategoryGrid extends StatelessWidget {
     return GridView.builder(
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 90,
+        // 3 columnas en 360dp: "Entretenimiento" cabe sin recortarse.
+        maxCrossAxisExtent: 130,
         crossAxisSpacing: 8,
         mainAxisSpacing: 12,
-        childAspectRatio: 80 / 76,
+        mainAxisExtent: 84,
       ),
       itemCount: categories.length,
       itemBuilder: (context, index) {
@@ -489,8 +490,7 @@ class _AddTransactionSheetState extends ConsumerState<AddTransactionSheet> {
                       onTap: _editAmount,
                       child: Column(
                         children: [
-                          Stack(
-                            alignment: Alignment.center,
+                          Column(
                             children: [
                               Text(
                                 formatAmount(amountCents, currency),
@@ -505,18 +505,17 @@ class _AddTransactionSheetState extends ConsumerState<AddTransactionSheet> {
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
-                              Positioned(
-                                bottom: 0,
-                                child: Text(
-                                  amountIsZero
-                                      ? 'Toca para ingresar el monto'
-                                      : '',
-                                  style: GoogleFonts.instrumentSans(
-                                    color: AppColors.gray400,
-                                    fontSize: 12,
+                              if (amountIsZero)
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 4),
+                                  child: Text(
+                                    'Toca para ingresar el monto',
+                                    style: GoogleFonts.instrumentSans(
+                                      color: AppColors.gray400,
+                                      fontSize: 12,
+                                    ),
                                   ),
                                 ),
-                              ),
                             ],
                           ),
                           AnimatedSize(
@@ -1522,22 +1521,25 @@ DropdownMenuItem<String> _accountDropdownItem(Account account) {
             ),
           ),
         ),
-        const SizedBox(width: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-          decoration: BoxDecoration(
-            color: AppColors.gray100,
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: Text(
-            account.type.label,
-            style: GoogleFonts.instrumentSans(
-              color: AppColors.gray500,
-              fontSize: 11,
-              fontWeight: FontWeight.w500,
+        // Una cuenta llamada igual que su tipo ("Ahorro") no repite la etiqueta.
+        if (account.name.toLowerCase() != account.type.label.toLowerCase()) ...[
+          const SizedBox(width: 8),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: BoxDecoration(
+              color: AppColors.gray100,
+              borderRadius: BorderRadius.circular(4),
+            ),
+            child: Text(
+              account.type.label,
+              style: GoogleFonts.instrumentSans(
+                color: AppColors.gray500,
+                fontSize: 11,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
-        ),
+        ],
       ],
     ),
   );

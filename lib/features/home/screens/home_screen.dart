@@ -193,13 +193,16 @@ class HomeScreen extends ConsumerWidget {
               final account = accounts.firstWhereOrNull(
                 (item) => item.id == transaction.accountId,
               );
-              return TransactionRow(
-                transaction: transaction,
-                category: category,
-                account: account,
+              return InkWell(
+                onTap: () => context.go('/transactions/${transaction.id}'),
+                child: TransactionRow(
+                  transaction: transaction,
+                  category: category,
+                  account: account,
+                ),
               );
             }),
-          if (recent.length > 5)
+          if (recent.isNotEmpty)
             TextButton(
               onPressed: () => context.go('/transactions'),
               child: const Text('Ver todos'),
@@ -261,43 +264,48 @@ class _AccountCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final color = parseCategoryColor(account.color ?? '#18181B');
     final balance = ref.watch(currentBalanceProvider(account.id));
-    return Container(
-      width: 168,
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        border: Border.all(color: AppColors.gray200),
-        borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 28,
-            height: 28,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          ),
-          const Spacer(),
-          Text(
-            account.name,
-            style: GoogleFonts.instrumentSans(
-              color: AppColors.gray900,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
+    return GestureDetector(
+      onTap: () => context.push('/accounts/${account.id}'),
+      child: Container(
+        width: 168,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          border: Border.all(color: AppColors.gray200),
+          borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 28,
+              height: 28,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            formatAccountBalance(balance, account.currency, account.type),
-            style: GoogleFonts.ibmPlexMono(
-              color: accountBalanceIsNegative(balance, account.type)
-                  ? AppColors.expense
-                  : AppColors.gray900,
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
+            const Spacer(),
+            Text(
+              account.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.instrumentSans(
+                color: AppColors.gray900,
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 4),
+            Text(
+              formatAccountBalance(balance, account.currency, account.type),
+              style: GoogleFonts.ibmPlexMono(
+                color: accountBalanceIsNegative(balance, account.type)
+                    ? AppColors.expense
+                    : AppColors.gray900,
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -438,32 +446,32 @@ class _Metric extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: GoogleFonts.instrumentSans(
-            color: AppColors.gray500,
-            fontSize: 11,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 4),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Text(
-            formatSignedAmount(amount, currency),
-            maxLines: 1,
-            style: GoogleFonts.ibmPlexMono(
-              color: color,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: GoogleFonts.instrumentSans(
+              color: AppColors.gray500,
+              fontSize: 11,
+              fontWeight: FontWeight.w500,
             ),
           ),
-        ),
-      ],
-    ),
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              formatSignedAmount(amount, currency),
+              maxLines: 1,
+              style: GoogleFonts.ibmPlexMono(
+                color: color,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
