@@ -81,6 +81,16 @@ class SettingsScreen extends ConsumerWidget {
             label: 'Importar datos',
             onTap: () => _importData(context, ref),
           ),
+          const SectionLabel('ACERCA DE'),
+          _SettingsRow(
+            label: 'Política de privacidad',
+            onTap: () => context.push('/privacy'),
+          ),
+          _SettingsRow(
+            label: 'Términos y condiciones',
+            onTap: () => context.push('/terms'),
+          ),
+          const SizedBox(height: 24),
         ],
       ),
     );
@@ -91,9 +101,9 @@ class SettingsScreen extends ConsumerWidget {
       await BackupService.exportAndShare();
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('No se pudo exportar: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('No se pudo exportar: $e')));
     }
   }
 
@@ -103,9 +113,7 @@ class SettingsScreen extends ConsumerWidget {
       data = await BackupService.pickBackupFile();
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('$e')),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
       return;
     }
     if (data == null || !context.mounted) return;
@@ -148,9 +156,9 @@ class SettingsScreen extends ConsumerWidget {
       );
     } catch (e) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('No se pudo importar: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('No se pudo importar: $e')));
     }
   }
 
@@ -191,7 +199,11 @@ class SettingsScreen extends ConsumerWidget {
               ListTile(
                 title: Text(option),
                 trailing: option == current
-                    ? const Icon(Icons.check, color: AppColors.gray900, size: 18)
+                    ? const Icon(
+                        Icons.check,
+                        color: AppColors.gray900,
+                        size: 18,
+                      )
                     : null,
                 onTap: () => Navigator.of(context).pop(option),
               ),
@@ -274,8 +286,7 @@ class _ApiKeyRowState extends State<_ApiKeyRow> {
             child: const Text('Cancelar'),
           ),
           TextButton(
-            onPressed: () =>
-                Navigator.of(context).pop(controller.text.trim()),
+            onPressed: () => Navigator.of(context).pop(controller.text.trim()),
             child: const Text('Guardar'),
           ),
         ],

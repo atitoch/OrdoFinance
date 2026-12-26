@@ -51,6 +51,10 @@ class OrdoFinanceApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      // Tope a la escala de texto del sistema: más allá de 1.3x las cifras y
+      // la barra inferior dejan de caber en pantallas de 360dp.
+      builder: (context, child) =>
+          MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: child!),
       routerConfig: appRouter,
     );
   }

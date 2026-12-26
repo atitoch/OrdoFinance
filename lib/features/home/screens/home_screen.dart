@@ -25,8 +25,12 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final accountsStatus = ref.watch(accountsProvider.select((s) => s.status));
-    final categoriesStatus = ref.watch(categoriesProvider.select((s) => s.status));
-    final transactionsStatus = ref.watch(transactionsProvider.select((s) => s.status));
+    final categoriesStatus = ref.watch(
+      categoriesProvider.select((s) => s.status),
+    );
+    final transactionsStatus = ref.watch(
+      transactionsProvider.select((s) => s.status),
+    );
     final accounts = ref.watch(accountsListProvider);
     final categories = ref.watch(categoriesListProvider);
     final transactions = ref.watch(transactionsListProvider);
@@ -49,7 +53,7 @@ class HomeScreen extends ConsumerWidget {
       backgroundColor: AppColors.gray50,
       appBar: OrdoAppBar(
         title: '',
-        leadingWidth: 80,
+        leadingWidth: 104,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16),
           child: Align(
@@ -76,9 +80,18 @@ class HomeScreen extends ConsumerWidget {
         padding: const EdgeInsets.only(bottom: 24),
         children: [
           ResourceStatusBanner(
-            isLoading: accountsStatus.isLoading || categoriesStatus.isLoading || transactionsStatus.isLoading,
-            isSyncing: accountsStatus.isSyncing || categoriesStatus.isSyncing || transactionsStatus.isSyncing,
-            error: accountsStatus.error ?? categoriesStatus.error ?? transactionsStatus.error,
+            isLoading:
+                accountsStatus.isLoading ||
+                categoriesStatus.isLoading ||
+                transactionsStatus.isLoading,
+            isSyncing:
+                accountsStatus.isSyncing ||
+                categoriesStatus.isSyncing ||
+                transactionsStatus.isSyncing,
+            error:
+                accountsStatus.error ??
+                categoriesStatus.error ??
+                transactionsStatus.error,
             onRetry: () {
               ref.read(accountsProvider.notifier).refresh();
               ref.read(categoriesProvider.notifier).refresh();
@@ -101,12 +114,18 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  formatAmount(netWorth, currency),
-                  style: GoogleFonts.ibmPlexMono(
-                    color: AppColors.gray900,
-                    fontSize: 36,
-                    fontWeight: FontWeight.w600,
+                // Una cifra grande se encoge antes que partirse en dos líneas.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    formatAmount(netWorth, currency),
+                    maxLines: 1,
+                    style: GoogleFonts.ibmPlexMono(
+                      color: AppColors.gray900,
+                      fontSize: 36,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
@@ -120,7 +139,8 @@ class HomeScreen extends ConsumerWidget {
               child: EmptyState(
                 icon: Icons.account_balance_wallet_outlined,
                 title: 'Sin cuentas registradas',
-                subtitle: 'Crea una cuenta para comenzar a registrar tu dinero.',
+                subtitle:
+                    'Crea una cuenta para comenzar a registrar tu dinero.',
                 compact: true,
                 action: SizedBox(
                   width: 180,
@@ -298,7 +318,9 @@ class _MonthSummaryBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final savingsRate = income > 0 ? ((income - expense) / income * 100).clamp(-999.0, 999.0) : null;
+    final savingsRate = income > 0
+        ? ((income - expense) / income * 100).clamp(-999.0, 999.0)
+        : null;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -413,7 +435,9 @@ class _Metric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
+    return Padding(
+      padding: const EdgeInsets.only(right: 8),
+      child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
@@ -425,15 +449,21 @@ class _Metric extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Text(
-          formatSignedAmount(amount, currency),
-          style: GoogleFonts.ibmPlexMono(
-            color: color,
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            formatSignedAmount(amount, currency),
+            maxLines: 1,
+            style: GoogleFonts.ibmPlexMono(
+              color: color,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ],
+    ),
     );
   }
 }
@@ -455,7 +485,11 @@ class _LiquidityWarningBanner extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.warning_amber_rounded, color: AppColors.expense, size: 18),
+          const Icon(
+            Icons.warning_amber_rounded,
+            color: AppColors.expense,
+            size: 18,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(

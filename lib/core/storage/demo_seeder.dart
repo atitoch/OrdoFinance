@@ -80,7 +80,6 @@ abstract final class DemoSeeder {
     final transactions = <Transaction>[];
     for (var i = 0; i < _months; i++) {
       final month = DateTime(start.year, start.month + i);
-      final isCurrent = month.year == now.year && month.month == now.month;
       // Variación fija por mes para que la gráfica de tendencia no sea plana.
       final factor = const [92, 108, 97, 115, 89, 100][i];
 

@@ -73,7 +73,7 @@ class _AppShellState extends State<AppShell> {
                   color: selected ? AppColors.gray900 : AppColors.gray400,
                   fontSize: 10,
                   fontWeight: FontWeight.w500,
-                  letterSpacing: 0.5,
+                  letterSpacing: 0.2,
                 );
               }),
               iconTheme: WidgetStateProperty.resolveWith((states) {
@@ -84,7 +84,10 @@ class _AppShellState extends State<AppShell> {
                 );
               }),
             ),
-            child: NavigationBar(
+            // Las etiquetas no escalan con la letra del sistema: ya son
+            // mayúsculas y no caben en 4 columnas de 360dp.
+            child: MediaQuery.withNoTextScaling(
+              child: NavigationBar(
               selectedIndex: widget.navigationShell.currentIndex,
               onDestinationSelected: (index) {
                 widget.navigationShell.goBranch(
@@ -114,6 +117,7 @@ class _AppShellState extends State<AppShell> {
                   label: 'AJUSTES',
                 ),
               ],
+              ),
             ),
           ),
         ),

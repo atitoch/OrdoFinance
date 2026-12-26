@@ -37,8 +37,12 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final transactionsStatus = ref.watch(transactionsProvider.select((s) => s.status));
-    final categoriesStatus = ref.watch(categoriesProvider.select((s) => s.status));
+    final transactionsStatus = ref.watch(
+      transactionsProvider.select((s) => s.status),
+    );
+    final categoriesStatus = ref.watch(
+      categoriesProvider.select((s) => s.status),
+    );
     final transactions = ref.watch(transactionsListProvider);
     final categories = ref.watch(categoriesListProvider);
     final monthTransactions = transactions
@@ -60,8 +64,10 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
         padding: const EdgeInsets.only(bottom: 24),
         children: [
           ResourceStatusBanner(
-            isLoading: transactionsStatus.isLoading || categoriesStatus.isLoading,
-            isSyncing: transactionsStatus.isSyncing || categoriesStatus.isSyncing,
+            isLoading:
+                transactionsStatus.isLoading || categoriesStatus.isLoading,
+            isSyncing:
+                transactionsStatus.isSyncing || categoriesStatus.isSyncing,
             error: transactionsStatus.error ?? categoriesStatus.error,
             onRetry: () {
               ref.read(transactionsProvider.notifier).refresh();
@@ -156,7 +162,8 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                   ? const EmptyState(
                       icon: Icons.show_chart,
                       title: 'Sin tendencia aún',
-                      subtitle: 'Agrega movimientos para ver la tendencia mensual.',
+                      subtitle:
+                          'Agrega movimientos para ver la tendencia mensual.',
                       compact: true,
                     )
                   : RepaintBoundary(child: LineChart(_trendData(transactions))),
@@ -356,8 +363,16 @@ class _CategoryBreakdownRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              SizedBox(width: 140, child: CategoryChip(category: item.category)),
               Expanded(
+                flex: 5,
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: CategoryChip(category: item.category),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                flex: 3,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
