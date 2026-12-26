@@ -203,7 +203,7 @@ class _TransactionDetailScreenState
           child: OrdoButton.primary(
             label: 'Guardar',
             onPressed: _canSave ? () => _save(transaction) : null,
-            width: 76,
+            width: 124,
             height: 36,
           ),
         ),
@@ -327,9 +327,10 @@ class _TransactionDetailScreenState
 
   Future<void> _delete(Transaction transaction) async {
     Navigator.of(context).pop();
-    final deleted = await ref
-        .read(transactionsProvider.notifier)
-        .deleteTransaction(transaction.id);
+    // Se toma antes de cerrar la pantalla: "Deshacer" corre cuando este State
+    // ya no existe y `ref` lanzaría.
+    final notifier = ref.read(transactionsProvider.notifier);
+    final deleted = await notifier.deleteTransaction(transaction.id);
     if (!mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     context.pop();
@@ -347,9 +348,7 @@ class _TransactionDetailScreenState
             ? null
             : SnackBarAction(
                 label: 'Deshacer',
-                onPressed: () => ref
-                    .read(transactionsProvider.notifier)
-                    .restoreTransaction(deleted),
+                onPressed: () => notifier.restoreTransaction(deleted),
               ),
       ),
     );
@@ -391,9 +390,7 @@ class _TransactionDetailScreenState
     );
     if (date == null || !mounted) return;
     final isToday =
-        date.year == now.year &&
-        date.month == now.month &&
-        date.day == now.day;
+        date.year == now.year && date.month == now.month && date.day == now.day;
     final initialTime = TimeOfDay.fromDateTime(_date);
     final latestTime = TimeOfDay.fromDateTime(now);
     final time = await showTimePicker(
@@ -403,8 +400,9 @@ class _TransactionDetailScreenState
           : initialTime,
     );
     if (time != null) {
-      final clamped =
-          isToday && _timeExceeds(time, latestTime) ? latestTime : time;
+      final clamped = isToday && _timeExceeds(time, latestTime)
+          ? latestTime
+          : time;
       setState(
         () => _date = DateTime(
           date.year,
@@ -442,7 +440,9 @@ class _TransactionDetailScreenState
           ? 'Agrega una descripción para este movimiento'
           : null;
       _amountError = amount <= 0 ? 'Ingresa un monto mayor a \$0' : null;
-      _accountError = _accountId == null ? 'Selecciona una cuenta para continuar' : null;
+      _accountError = _accountId == null
+          ? 'Selecciona una cuenta para continuar'
+          : null;
       _toAccountError = null;
       if (_type == TransactionType.transfer) {
         if (_toAccountId == null) {
@@ -557,6 +557,14 @@ class _EditHero extends StatelessWidget {
             height: 44,
             child: SegmentedButton<TransactionType>(
               showSelectedIcon: false,
+              // Sin esto M3 pinta el seleccionado en lila; la app es monocromática.
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: AppColors.gray900,
+                selectedForegroundColor: AppColors.white,
+                foregroundColor: AppColors.gray700,
+                side: const BorderSide(color: AppColors.gray200),
+                textStyle: GoogleFonts.instrumentSans(fontSize: 13),
+              ),
               selected: {state._type},
               segments: const [
                 ButtonSegment(
@@ -682,10 +690,7 @@ class _ViewRows extends StatelessWidget {
                 style: _valueStyle,
               ),
       ),
-      _DetailRow(
-        label: 'FECHA',
-        value: dateFormats.dateTime(transaction.date),
-      ),
+      _DetailRow(label: 'FECHA', value: dateFormats.dateTime(transaction.date)),
     ];
     return Column(children: rows);
   }
@@ -766,9 +771,13 @@ class _EditRows extends StatelessWidget {
               color: AppColors.gray900,
               fontSize: 14,
             ),
-            decoration: const InputDecoration(
-              labelText: 'NOTA',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: 'Nota',
+              labelStyle: GoogleFonts.instrumentSans(
+                fontSize: 13,
+                color: AppColors.gray500,
+              ),
+              border: const OutlineInputBorder(),
             ),
           ),
         ),
@@ -810,9 +819,13 @@ class _TagsInput extends StatelessWidget {
           controller: state._tagController,
           onSubmitted: state.addTag,
           inputFormatters: [_CommaTagFormatter(onComma: state.addTag)],
-          decoration: const InputDecoration(
-            labelText: 'ETIQUETAS',
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            labelText: 'Etiquetas',
+            labelStyle: GoogleFonts.instrumentSans(
+              fontSize: 13,
+              color: AppColors.gray500,
+            ),
+            border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 8),
