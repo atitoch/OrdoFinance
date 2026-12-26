@@ -90,6 +90,8 @@ flutter_launcher_icons:
   web:
     generate: true
   image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#0A0A0B"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
