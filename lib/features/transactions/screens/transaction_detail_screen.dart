@@ -153,7 +153,6 @@ class _TransactionDetailScreenState
                           dateFormats: dateFormats,
                           onEditNote: _enterEditMode,
                           onEditTags: _enterEditMode,
-                          onCopyId: _copyId,
                         ),
                 ),
               ],
@@ -308,19 +307,6 @@ class _TransactionDetailScreenState
       _isEditing = false;
       _original = updated;
     });
-  }
-
-  Future<void> _copyId(String id) async {
-    await Clipboard.setData(ClipboardData(text: id));
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('ID copiado', style: TextStyle(color: AppColors.white)),
-        backgroundColor: AppColors.gray900,
-        duration: Duration(milliseconds: 1500),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
   }
 
   Future<void> _showDeleteConfirmation(
@@ -655,7 +641,6 @@ class _ViewRows extends StatelessWidget {
     required this.dateFormats,
     required this.onEditNote,
     required this.onEditTags,
-    required this.onCopyId,
   });
 
   final Transaction transaction;
@@ -665,7 +650,6 @@ class _ViewRows extends StatelessWidget {
   final AppDateFormats dateFormats;
   final VoidCallback onEditNote;
   final VoidCallback onEditTags;
-  final ValueChanged<String> onCopyId;
 
   @override
   Widget build(BuildContext context) {
@@ -701,17 +685,6 @@ class _ViewRows extends StatelessWidget {
       _DetailRow(
         label: 'FECHA',
         value: dateFormats.dateTime(transaction.date),
-      ),
-      _DetailRow(
-        label: 'ID',
-        valueWidget: InkWell(
-          onTap: () => onCopyId(transaction.id),
-          child: Text(
-            '${transaction.id.substring(0, transaction.id.length < 12 ? transaction.id.length : 12)}...',
-            textAlign: TextAlign.right,
-            style: _valueStyle,
-          ),
-        ),
       ),
     ];
     return Column(children: rows);
@@ -814,7 +787,6 @@ class _EditRows extends StatelessWidget {
             ),
           ),
         ),
-        _DetailRow(label: 'ID', value: transaction.id),
         _DetailRow(
           label: 'CREADO',
           value: dateFormats.dateTime(transaction.createdAt),
