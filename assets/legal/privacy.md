@@ -36,4 +36,4 @@ Si esta política cambia, publicaremos la nueva versión en la app con su fecha 
 
 ## Contacto
 
-Para dudas sobre privacidad escribe a: [correo de contacto].
+Para dudas sobre privacidad escribe a: jose.ituarte.chavez@gmail.com.
