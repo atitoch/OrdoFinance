@@ -34,4 +34,4 @@ Podemos actualizar estos términos. Si sigues usando la app después de un cambi
 
 ## Contacto
 
-Dudas: [correo de contacto].
+Dudas: jose.ituarte.chavez@gmail.com.
