@@ -57,8 +57,6 @@ class CategoryRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                _CategoryTypeBadge(type: category.type),
               ],
             ),
           ),
@@ -85,49 +83,5 @@ class CategoryRow extends StatelessWidget {
         ],
       ),
     );
-  }
-}
-
-class _CategoryTypeBadge extends StatelessWidget {
-  const _CategoryTypeBadge({required this.type});
-
-  final CategoryType type;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: _backgroundColor,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
-        child: Text(
-          type.label.toUpperCase(),
-          style: GoogleFonts.instrumentSans(
-            color: _textColor,
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.6,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Color get _backgroundColor {
-    return switch (type) {
-      CategoryType.expense => AppColors.expenseBg,
-      CategoryType.income => AppColors.incomeBg,
-      CategoryType.both => AppColors.transferBg,
-    };
-  }
-
-  Color get _textColor {
-    return switch (type) {
-      CategoryType.expense => AppColors.expense,
-      CategoryType.income => AppColors.income,
-      CategoryType.both => AppColors.transfer,
-    };
   }
 }

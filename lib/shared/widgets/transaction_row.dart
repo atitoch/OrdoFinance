@@ -27,7 +27,11 @@ class TransactionRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final category = this.category;
-    final categoryName = category?.name ?? 'Sin categoría';
+    final categoryName =
+        category?.name ??
+        (transaction.type == TransactionType.transfer
+            ? 'Transferencia'
+            : 'Sin categoría');
     final time = DateFormat.jm().format(transaction.date);
 
     // Ink en lugar de Container: con un fondo opaco encima, el ripple del

@@ -73,8 +73,8 @@ class _AccountFormSheetState extends ConsumerState<AccountFormSheet> {
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
       expand: false,
-      initialChildSize: 0.75,
-      maxChildSize: 0.9,
+      initialChildSize: 0.9,
+      maxChildSize: 0.95,
       builder: (context, scrollController) {
         return Padding(
           padding: EdgeInsets.only(

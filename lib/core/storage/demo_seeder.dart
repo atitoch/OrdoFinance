@@ -48,8 +48,8 @@ abstract final class DemoSeeder {
       1850000,
       '#2563EB',
     );
-    final savings = account('Ahorro', AccountType.savings, 4200000, '#16A34A');
-    final cash = account('Efectivo', AccountType.cash, 150000, '#F97316');
+    final savings = account('Fondo de ahorro', AccountType.savings, 4200000, '#16A34A');
+    final cash = account('Cartera', AccountType.cash, 150000, '#F97316');
     final card = account(
       'Tarjeta Oro',
       AccountType.credit,

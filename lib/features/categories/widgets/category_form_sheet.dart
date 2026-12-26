@@ -65,8 +65,8 @@ class _CategoryFormSheetState extends ConsumerState<CategoryFormSheet> {
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
       expand: false,
-      initialChildSize: 0.75,
-      maxChildSize: 0.9,
+      initialChildSize: 0.9,
+      maxChildSize: 0.95,
       builder: (context, scrollController) {
         return DecoratedBox(
           decoration: const BoxDecoration(
