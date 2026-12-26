@@ -1,16 +1,27 @@
-# ordo_finance
+# Ordo Finance
 
-A new Flutter project.
+App móvil (Flutter, Android) de finanzas personales en español. Todos los datos
+viven en el teléfono (Hive); no hay cuenta ni servidor propio.
 
-## Getting Started
+- Cuentas, movimientos (gasto, ingreso, transferencia), categorías y presupuestos.
+- Estadísticas por mes.
+- Captura asistida por IA (texto o imagen) con la clave de Gemini del propio usuario.
+- Exportar e importar respaldos.
 
-This project is a starting point for a Flutter application.
+## Desarrollo
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Flutter reescribe `analysis_options.yaml` y a veces `android/gradle.properties`;
+no subir esos cambios.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Más documentación
+
+- [Estado actual y pendientes](docs/ESTADO.md)
+- [APK de demostración](docs/apk-demo.md)
+- Textos legales: `assets/legal/privacy.md` y `assets/legal/terms.md`
