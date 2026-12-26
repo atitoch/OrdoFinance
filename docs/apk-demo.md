@@ -22,3 +22,12 @@ flutter build apk --release --dart-define=ORDO_DEMO=true -P demo=true
   script en `~/.gradle/init.d/`, sin reemplazar `gradlePluginPortal()`.
 - Si Flutter reescribe `analysis_options.yaml` o `android/gradle.properties`
   por su cuenta, no subir esos cambios.
+
+## Último intento (Flutter 3.38.10)
+
+Falló en `:gradle:compileKotlin` (el build incluido de Flutter): no encontró
+dependencias como `kotlinx-serialization-json:1.4.0` porque buscó en
+`repo.maven.apache.org` y no en el espejo. Probable causa: el script de
+`init.d` no cubría `dependencyResolutionManagement` de ese build, o Gradle
+guardó el fallo anterior por 429. Probar añadiendo el espejo ahí y compilar con
+`--refresh-dependencies`.
