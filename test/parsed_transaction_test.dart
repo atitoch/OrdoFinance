@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ordo_finance/core/ai/parsed_transaction.dart';
 
 void main() {
+  dateOnlyTests();
   group('ParsedTransaction.listFromJson', () {
     test('lee varios movimientos de una captura', () {
       final result = ParsedTransaction.listFromJson({
@@ -57,6 +58,33 @@ void main() {
         ],
       });
       expect(result.single.description.length, 80);
+    });
+  });
+}
+
+void dateOnlyTests() {
+  group('ParsedTransaction.date', () {
+    test('una fecha sin hora toma la hora actual, no medianoche', () {
+      final past = ParsedTransaction.fromJson({
+        'type': 'expense',
+        'amount': 1,
+        'description': 'x',
+        'date': '2020-01-05',
+      });
+      final now = DateTime.now();
+      expect(past.date!.year, 2020);
+      expect(past.date!.day, 5);
+      expect(past.date!.hour, now.hour);
+    });
+
+    test('una fecha futura se recorta a ahora', () {
+      final future = ParsedTransaction.fromJson({
+        'type': 'expense',
+        'amount': 1,
+        'description': 'x',
+        'date': '2999-01-01',
+      });
+      expect(future.date!.isAfter(DateTime.now()), isFalse);
     });
   });
 }
