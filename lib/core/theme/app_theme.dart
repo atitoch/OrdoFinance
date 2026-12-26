@@ -61,6 +61,13 @@ abstract final class AppTheme {
         backgroundColor: AppColors.white,
         surfaceTintColor: Colors.transparent,
       ),
+      checkboxTheme: CheckboxThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColors.gray900
+              : null,
+        ),
+      ),
       tabBarTheme: const TabBarThemeData(
         labelColor: AppColors.gray900,
         indicatorColor: AppColors.gray900,

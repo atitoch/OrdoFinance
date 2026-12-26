@@ -24,11 +24,27 @@ class ParsedTransaction {
         ((json['description'] as String? ?? '').length).clamp(0, 80),
       ),
       categoryName: json['categoryName'] as String?,
-      date: json['date'] != null
-          ? DateTime.tryParse(json['date'] as String)
-          : null,
+      date: _parseDate(json['date']),
       note: json['note'] as String?,
     );
+  }
+
+  /// El modelo devuelve sólo YYYY-MM-DD, que `DateTime` toma como medianoche:
+  /// los movimientos salían a las 12:00 a. m. Se completa con la hora actual,
+  /// sin pasar de ahora.
+  static DateTime? _parseDate(Object? raw) {
+    if (raw is! String) return null;
+    final parsed = DateTime.tryParse(raw);
+    if (parsed == null || raw.contains('T')) return parsed;
+    final now = DateTime.now();
+    final withTime = DateTime(
+      parsed.year,
+      parsed.month,
+      parsed.day,
+      now.hour,
+      now.minute,
+    );
+    return withTime.isAfter(now) ? now : withTime;
   }
 
   /// Lee la respuesta del modelo en cualquiera de las formas que puede tomar:
