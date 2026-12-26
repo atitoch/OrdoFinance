@@ -29,6 +29,8 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // La demo de portafolio (-P demo=true) se instala aparte de la app real.
+        if (project.hasProperty("demo")) applicationIdSuffix = ".demo"
     }
 
     buildTypes {

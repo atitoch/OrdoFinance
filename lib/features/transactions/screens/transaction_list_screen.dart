@@ -47,8 +47,11 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final transactionsStatus = ref.watch(transactionsProvider.select((s) => s.status));
-    final accounts = ref.watch(accountsListProvider)
+    final transactionsStatus = ref.watch(
+      transactionsProvider.select((s) => s.status),
+    );
+    final accounts = ref
+        .watch(accountsListProvider)
         .where((a) => a.isActive)
         .toList();
     final categories = ref.watch(categoriesListProvider);
@@ -150,6 +153,8 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen> {
                             ),
                           ],
                         ),
+                      // Deja pasar el último movimiento por encima del botón.
+                      const SliverToBoxAdapter(child: SizedBox(height: 96)),
                     ],
                   ),
           ),

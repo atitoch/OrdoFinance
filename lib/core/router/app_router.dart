@@ -5,6 +5,7 @@ import '../../features/accounts/screens/account_list_screen.dart';
 import '../../features/accounts/add_account_screen.dart';
 import '../../features/categories/screens/categories_screen.dart';
 import '../../features/home/screens/home_screen.dart';
+import '../../features/settings/screens/legal_screen.dart';
 import '../../features/settings/screens/settings_screen.dart';
 import '../../features/stats/screens/stats_screen.dart';
 import '../../features/transactions/add_transaction_screen.dart';
@@ -113,6 +114,20 @@ final appRouter = GoRouter(
       path: '/categories',
       name: AppRouteNames.categories,
       builder: (context, state) => const CategoriesScreen(),
+    ),
+    GoRoute(
+      path: '/privacy',
+      builder: (context, state) => const LegalScreen(
+        title: 'Política de privacidad',
+        asset: 'assets/legal/privacy.md',
+      ),
+    ),
+    GoRoute(
+      path: '/terms',
+      builder: (context, state) => const LegalScreen(
+        title: 'Términos y condiciones',
+        asset: 'assets/legal/terms.md',
+      ),
     ),
     GoRoute(
       path: '/login',

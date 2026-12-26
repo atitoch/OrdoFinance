@@ -29,12 +29,16 @@ class CategoryChip extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        Text(
-          category.name,
-          style: GoogleFonts.instrumentSans(
-            color: AppColors.gray600,
-            fontSize: 13,
-            fontWeight: FontWeight.w400,
+        Flexible(
+          child: Text(
+            category.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: GoogleFonts.instrumentSans(
+              color: AppColors.gray600,
+              fontSize: 13,
+              fontWeight: FontWeight.w400,
+            ),
           ),
         ),
       ],

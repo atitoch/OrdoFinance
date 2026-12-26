@@ -82,6 +82,7 @@ flutter:
 
   assets:
     - assets/icon/
+    - assets/legal/
 
 flutter_launcher_icons:
   android: true

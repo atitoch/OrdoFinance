@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import 'core/network/app_keys.dart';
 import 'core/notifications/notification_service.dart';
 import 'core/router/app_router.dart';
+import 'core/storage/demo_seeder.dart';
 import 'core/storage/hive_seeder.dart';
 import 'core/storage/hive_storage.dart';
 import 'core/theme/app_theme.dart';
@@ -24,6 +25,7 @@ Future<void> main() async {
   await initializeDateFormatting(_intlLocale);
   await HiveStorage.init();
   await HiveSeeder.seedIfEmpty();
+  if (DemoSeeder.enabled) await DemoSeeder.seedIfEmpty();
   await NotificationService.init();
   // Reprograma los avisos de corte en cada arranque: hasta ahora sólo se
   // programaban al crear o editar una cuenta.
@@ -49,6 +51,10 @@ class OrdoFinanceApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      // Tope a la escala de texto del sistema: más allá de 1.3x las cifras y
+      // la barra inferior dejan de caber en pantallas de 360dp.
+      builder: (context, child) =>
+          MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: child!),
       routerConfig: appRouter,
     );
   }
